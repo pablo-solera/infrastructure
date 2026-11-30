@@ -81,7 +81,7 @@ services:
 
   # BMW transformer: API (through Traefik) and its queue worker
   bmw-transformer-api:
-    image: pablosla/bmw-transformer:1.0.0
+    image: pablosla/bmw-transformer:2.0.0
     container_name: bmw-transformer-api
     command: ["bun", "src/index.ts"]
     env_file: .env
@@ -113,7 +113,7 @@ services:
       - "traefik.http.services.bmw-transformer.loadbalancer.server.port=3005"
 
   bmw-transformer-worker:
-    image: pablosla/bmw-transformer:1.0.0
+    image: pablosla/bmw-transformer:2.0.0
     container_name: bmw-transformer-worker
     command: ["bun", "src/worker.ts"]
     env_file: .env
