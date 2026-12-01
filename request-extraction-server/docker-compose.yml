@@ -32,7 +32,7 @@ services:
   # One-shot: sets the database up and exits (the web only starts after it succeeds). It applies the migrations and, when the
   # test accounts are enabled, creates their users: without a row in "users" a test account cannot sign in. It does not use Oracle.
   migrate:
-    image: pablosla/request-extraction-web-migrate:2.0.0
+    image: pablosla/request-extraction-web-migrate:2.0.1
     container_name: request-extraction-migrate
     restart: "no"
     environment:
@@ -48,7 +48,7 @@ services:
 
   # Request extraction web (Next.js) behind Traefik
   web:
-    image: pablosla/request-extraction-web:2.0.0
+    image: pablosla/request-extraction-web:2.0.1
     container_name: request-extraction-web
     restart: unless-stopped
     env_file: .env
@@ -84,7 +84,7 @@ services:
   # Calls the reconciliation endpoint every minute with the web image itself (Node's fetch), so requests, loads and email
   # retries keep moving even when nobody has the history page open. It uses this project's private network.
   reconcile:
-    image: pablosla/request-extraction-web:2.0.0
+    image: pablosla/request-extraction-web:2.0.1
     container_name: request-extraction-reconcile
     restart: unless-stopped
     environment:
