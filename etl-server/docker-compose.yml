@@ -28,7 +28,7 @@ services:
 
   # BMW reader: API (through Traefik) and its queue worker
   bmw-reader-api:
-    image: pablosla/bmw-reader:2.1.1
+    image: pablosla/bmw-reader:2.1.2
     container_name: bmw-reader-api
     command: ["bun", "src/index.ts"]
     env_file: [.env, bmw-reader.env]
@@ -57,7 +57,7 @@ services:
       - "traefik.http.services.bmw-reader.loadbalancer.server.port=3004"
 
   bmw-reader-worker:
-    image: pablosla/bmw-reader:2.1.1
+    image: pablosla/bmw-reader:2.1.2
     container_name: bmw-reader-worker
     command: ["bun", "src/worker.ts"]
     env_file: [.env, bmw-reader.env]
