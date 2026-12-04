@@ -1,3 +1,6 @@
 .env
 # Local testing only: publishes the ports on the host (there is no Traefik on a developer machine).
 docker-compose.override.yml
+
+# Settings of each service (copy the .example files; they hold no secrets but are specific to each deployment)
+*.env

@@ -6,9 +6,10 @@
 #
 # Image versions are written in each "image:" line (the version of the application's package.json); update them there on a release.
 #
-# Settings: every application service loads .env (env_file) and then overrides, here in "environment", what is specific
-# to it: the listening PORT, the S3 prefix of its files and the API language. S3_PREFIX and API_LANGUAGE are left empty in
-# .env. .env is also what Compose reads to fill the ${...} placeholders of this file.
+# Settings: every application service loads .env (shared by all) and then its own file, which holds what is specific to it:
+# bmw-reader.env, bmw-transformer.env or renault-reader.env (the listening PORT, the S3 prefix of its files and the language).
+# Nothing is set inline in this file. Copy each *.env.example to its name and fill it in. .env is also what Compose reads to
+# fill the ${...} placeholders of this file.
 
 services:
   # Redis shared by every reader and transformer (queues and state). Private network only
@@ -27,14 +28,10 @@ services:
 
   # BMW reader: API (through Traefik) and its queue worker
   bmw-reader-api:
-    image: pablosla/bmw-reader:2.0.1
+    image: pablosla/bmw-reader:2.1.1
     container_name: bmw-reader-api
     command: ["bun", "src/index.ts"]
-    env_file: .env
-    environment:
-      PORT: "3004"
-      S3_PREFIX: BMW_GROUP_TEST
-      API_LANGUAGE: en-GB
+    env_file: [.env, bmw-reader.env]
     depends_on:
       etl-redis:
         condition: service_healthy
@@ -60,13 +57,10 @@ services:
       - "traefik.http.services.bmw-reader.loadbalancer.server.port=3004"
 
   bmw-reader-worker:
-    image: pablosla/bmw-reader:2.0.1
+    image: pablosla/bmw-reader:2.1.1
     container_name: bmw-reader-worker
     command: ["bun", "src/worker.ts"]
-    env_file: .env
-    environment:
-      S3_PREFIX: BMW_GROUP_TEST
-      API_LANGUAGE: en-GB
+    env_file: [.env, bmw-reader.env]
     depends_on:
       etl-redis:
         condition: service_healthy
@@ -84,10 +78,7 @@ services:
     image: pablosla/bmw-transformer:2.0.1
     container_name: bmw-transformer-api
     command: ["bun", "src/index.ts"]
-    env_file: .env
-    environment:
-      PORT: "3005"
-      S3_PREFIX: BMW_GROUP_TEST
+    env_file: [.env, bmw-transformer.env]
     depends_on:
       etl-redis:
         condition: service_healthy
@@ -116,9 +107,7 @@ services:
     image: pablosla/bmw-transformer:2.0.1
     container_name: bmw-transformer-worker
     command: ["bun", "src/worker.ts"]
-    env_file: .env
-    environment:
-      S3_PREFIX: BMW_GROUP_TEST
+    env_file: [.env, bmw-transformer.env]
     depends_on:
       etl-redis:
         condition: service_healthy
@@ -127,14 +116,10 @@ services:
 
   # Renault reader: API (through Traefik) and its queue worker
   renault-reader-api:
-    image: pablosla/renault-reader:1.1.0
+    image: pablosla/renault-reader:1.2.0
     container_name: renault-reader-api
     command: ["bun", "src/index.ts"]
-    env_file: .env
-    environment:
-      PORT: "3000"
-      S3_PREFIX: RENAULT_GROUP/files_datasource
-      API_LANGUAGE: es
+    env_file: [.env, renault-reader.env]
     depends_on:
       etl-redis:
         condition: service_healthy
@@ -160,13 +145,10 @@ services:
       - "traefik.http.services.renault-reader.loadbalancer.server.port=3000"
 
   renault-reader-worker:
-    image: pablosla/renault-reader:1.1.0
+    image: pablosla/renault-reader:1.2.0
     container_name: renault-reader-worker
     command: ["bun", "src/worker.ts"]
-    env_file: .env
-    environment:
-      S3_PREFIX: RENAULT_GROUP/files_datasource
-      API_LANGUAGE: es
+    env_file: [.env, renault-reader.env]
     depends_on:
       etl-redis:
         condition: service_healthy
