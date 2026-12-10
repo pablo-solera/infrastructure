@@ -28,7 +28,7 @@ services:
 
   # BMW reader: API (through Traefik) and its queue worker
   bmw-reader-api:
-    image: pablosla/bmw-reader:2.1.2
+    image: pablosla/bmw-reader:2.1.3
     container_name: bmw-reader-api
     command: ["bun", "src/index.ts"]
     env_file: [.env, bmw-reader.env]
@@ -57,7 +57,7 @@ services:
       - "traefik.http.services.bmw-reader.loadbalancer.server.port=3004"
 
   bmw-reader-worker:
-    image: pablosla/bmw-reader:2.1.2
+    image: pablosla/bmw-reader:2.1.3
     container_name: bmw-reader-worker
     command: ["bun", "src/worker.ts"]
     env_file: [.env, bmw-reader.env]
@@ -75,7 +75,7 @@ services:
 
   # BMW transformer: API (through Traefik) and its queue worker
   bmw-transformer-api:
-    image: pablosla/bmw-transformer:2.0.1
+    image: pablosla/bmw-transformer:2.0.2
     container_name: bmw-transformer-api
     command: ["bun", "src/index.ts"]
     env_file: [.env, bmw-transformer.env]
@@ -104,7 +104,7 @@ services:
       - "traefik.http.services.bmw-transformer.loadbalancer.server.port=3005"
 
   bmw-transformer-worker:
-    image: pablosla/bmw-transformer:2.0.1
+    image: pablosla/bmw-transformer:2.0.2
     container_name: bmw-transformer-worker
     command: ["bun", "src/worker.ts"]
     env_file: [.env, bmw-transformer.env]
@@ -116,7 +116,7 @@ services:
 
   # Renault reader: API (through Traefik) and its queue worker
   renault-reader-api:
-    image: pablosla/renault-reader:1.2.0
+    image: pablosla/renault-reader:1.2.1
     container_name: renault-reader-api
     command: ["bun", "src/index.ts"]
     env_file: [.env, renault-reader.env]
@@ -145,7 +145,7 @@ services:
       - "traefik.http.services.renault-reader.loadbalancer.server.port=3000"
 
   renault-reader-worker:
-    image: pablosla/renault-reader:1.2.0
+    image: pablosla/renault-reader:1.2.1
     container_name: renault-reader-worker
     command: ["bun", "src/worker.ts"]
     env_file: [.env, renault-reader.env]
