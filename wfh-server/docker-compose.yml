@@ -7,7 +7,7 @@
 services:
   # Work-from-home web (Next.js) behind Traefik
   web:
-    image: pablosla/work-from-home-web:2.11.2
+    image: pablosla/work-from-home-web:2.11.3
     container_name: work-from-home-web
     restart: unless-stopped
     env_file: .env
